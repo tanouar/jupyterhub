@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>JupyterHub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    /* ===== Tutorial Styles ===== */
+    body {
+      background: linear-gradient(135deg, #0f3460 0%, #1a5490 100%);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      color: #1a1a2e;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .tutorial-welcome {
+      background: linear-gradient(135deg, #0f3460 0%, #1a5490 50%, #16c784 100%);
+      color: white;
+      padding: 3rem 2rem;
+      border-radius: 12px;
+      margin-bottom: 2rem;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(15, 52, 96, 0.4);
+      animation: slideInDown 0.6s ease-out;
+    }
+
+    .tutorial-welcome h2 {
+      margin: 0 0 1.5rem 0;
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .tutorial-welcome .btn {
+      background-color: rgba(255, 255, 255, 0.25);
+      border: 2px solid white;
+      color: white;
+      padding: 0.75rem 2rem;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+
+    .tutorial-welcome .btn:hover {
+      background-color: white;
+      color: #0f3460;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .tutorial-section {
+      background: linear-gradient(135deg, #ffffff 0%, #f0f4f8 100%);
+      border-left: 6px solid #0f3460;
+      border-radius: 12px;
+      padding: 2.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 8px 25px rgba(15, 52, 96, 0.15);
+      animation: slideInUp 0.6s ease-out;
+    }
+
+    .tutorial-content h3 {
+      color: #0f3460;
+      margin-top: 0;
+      margin-bottom: 2rem;
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+
+    .tutorial-content ol {
+      line-height: 2;
+      margin-bottom: 2rem;
+      padding-left: 1.5rem;
+    }
+
+    .tutorial-content li {
+      margin-bottom: 1.2rem;
+      color: #2d3e50;
+      font-size: 1.05rem;
+    }
+
+    .tutorial-content strong {
+      color: #1a5490;
+      font-weight: 600;
+    }
+
+    .tips {
+      background: linear-gradient(135deg, #16c784 0%, #0fa8a4 100%);
+      border-left: 6px solid #0f3460;
+      padding: 1.5rem;
+      border-radius: 8px;
+      margin-top: 2rem;
+      box-shadow: 0 4px 15px rgba(22, 199, 132, 0.2);
+    }
+
+    .tips h4 {
+      color: white;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+      font-weight: 600;
+    }
+
+    .tips ul {
+      margin: 0;
+      padding-left: 1.5rem;
+    }
+
+    .tips li {
+      margin-bottom: 0.7rem;
+      color: white;
+      font-weight: 500;
+    }
+
+    #tutorial-close {
+      background: linear-gradient(135deg, #0f3460 0%, #1a5490 100%);
+      border: none;
+      color: white;
+      padding: 0.75rem 2rem;
+      font-weight: 600;
+      font-size: 1rem;
+      margin-top: 2rem;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    #tutorial-close:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 52, 96, 0.3);
+    }
+
+    @keyframes slideInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="tutorial-welcome">
+      <h2>🎓 Bienvenue sur JupyterHub</h2>
+      <button id="tutorial-toggle" class="btn btn-info">Afficher le tutoriel complet</button>
+    </div>
+
+    <section id="tutorial" class="tutorial-section">
+      <div class="tutorial-content">
+        <h3>Guide d'utilisation rapide</h3>
+        <ol>
+          <li><strong>Démarrer un serveur :</strong> Cliquez sur "Start My Server" pour lancer votre environnement Jupyter.</li>
+          <li><strong>Accéder aux notebooks :</strong> Une fois le serveur démarré, vous pouvez créer ou ouvrir des notebooks.</li>
+          <li><strong>Gérer les serveurs :</strong> Depuis l'accueil, vous pouvez arrêter ou redémarrer votre serveur.</li>
+          <li><strong>Paramètres :</strong> Visitez "Account" pour gérer vos paramètres et tokens API.</li>
+        </ol>
+        <div class="tips">
+          <h4>💡 Conseils utiles</h4>
+          <ul>
+            <li>Sauvegardez régulièrement vos travaux.</li>
+            <li>Utilisez l'API JupyterHub avec des tokens pour l'automatisation.</li>
+            <li>Consultez la documentation en cas de problème.</li>
+          </ul>
+        </div>
+        <button id="tutorial-close" class="btn btn-secondary">Fermer le tutoriel</button>
+      </div>
+    </section>
+
+    <!-- Contenu du hub par défaut -->
+    <main>
+      {% if user %}
+        <h1>Bienvenue, {{ user.name }}!</h1>
+        <p>Choisissez une action ci-dessous pour commencer.</p>
+      {% else %}
+        <h1>JupyterHub</h1>
+      {% endif %}
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const tutorialToggle = document.getElementById('tutorial-toggle');
+      const tutorialClose = document.getElementById('tutorial-close');
+      const tutorial = document.getElementById('tutorial');
+
+      if (tutorialToggle) {
+        tutorialToggle.addEventListener('click', () => {
+          tutorial.hidden = !tutorial.hidden;
+        });
+      }
+
+      if (tutorialClose) {
+        tutorialClose.addEventListener('click', () => {
+          // Rediriger vers JupyterLab
+          window.location.href = '/user/{{ user.name }}/lab';
+        });
+      }
+
+      // Afficher le tutoriel en permanence pour les tests
+      if (tutorial) {
+        tutorial.hidden = false;
+      }
+    });
+  </script>
+</body>
+</html>

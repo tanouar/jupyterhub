@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion à JupyterHub</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+            background-color: #0a0a2a; /* Fond bleu sombre */
+        }
+        #network {
+            width: 100%;
+            height: 100%;
+        }
+        .login-container {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 2rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.5);
+            width: 90%;
+            max-width: 400px;
+            z-index: 1;
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/vis-network/standalone/umd/vis-network.min.js"></script>
+</head>
+<body>
+    <div id="network"></div>
+    <div class="login-container">
+        <h2 class="text-center mb-4">Connexion</h2>
+        <form action="{{ base_url }}login" method="post">
+            <div class="form-group">
+                <label for="username">Nom d'utilisateur</label>
+                <input type="text" class="form-control" id="username" name="username" placeholder="Nom d'utilisateur" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Mot de passe</label>
+                <input type="password" class="form-control" id="password" name="password" placeholder="Mot de passe" required>
+            </div>
+            <input type="hidden" name="_xsrf" value="{{ xsrf_token|safe }}">
+            <button type="submit" class="btn btn-primary btn-block">Se connecter</button>
+        </form>
+    </div>
+
+    <script>
+        // Génération de nœuds et d'arêtes
+        const nodes = new vis.DataSet();
+        const edges = new vis.DataSet();
+
+        // Ajout de 50 nœuds avec une taille fixe
+        for (let i = 1; i <= 70; i++) {
+            nodes.add({ id: i, label: `Node ${i}`, size: 50 });
+        }
+
+        // Ajout d'arêtes aléatoires pour connecter les nœuds avec une longueur variable
+        for (let i = 1; i <= 70; i++) {
+            const randomNode = Math.floor(Math.random() * 70) + 1;
+            if (randomNode !== i) {
+                const randomLength = Math.random() * (900 - 300) + 300; // Longueur aléatoire entre 300 et 900
+                edges.add({ from: i, to: randomNode, length: randomLength });
+            }
+        }
+
+        // Configuration des options pour le réseau
+        const options = {
+            layout: {
+                improvedLayout: false, // Amélioration de la disposition
+                hierarchical: {
+                    enabled: false // Désactivation de la hiérarchie
+                }
+            },
+            nodes: {
+                shape: 'dot',
+                size: 20,
+                font: {
+                    size: 10,
+                    color: '#ffffff'
+                },
+                color: {
+                    background: '#ffffff', // Couleur des nœuds adaptée au fond sombre
+                    border: '#3a5bbf'
+                }
+            },
+            edges: {
+                width: 2,
+                color: {
+                    color: '#a1b4e8',
+                    highlight: '#6e8cd5'
+                },
+                smooth: {
+                    enabled: false // Arêtes droites
+                }
+            },
+            physics: {
+                enabled: true,
+                barnesHut: {
+                    gravitationalConstant: -15000,
+                    centralGravity: 0.001,
+                    springConstant: 0.01,
+                    damping: 1,
+                    avoidOverlap: 0.3
+                },
+                minVelocity: 0.1
+            },
+            interaction: {
+                dragNodes: false,
+                dragView: false,
+                zoomView: false
+            }
+        };
+
+        // Création du réseau
+        const container = document.getElementById('network');
+        const data = { nodes: nodes, edges: edges };
+        new vis.Network(container, data, options);
+        
+        // Ajuster la vue pour remplir l'espace disponible
+        network.fit();
+
+    </script>
+</body>
+</html>
